@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>North Forbes Realty — White Form Drop Portal</title>
+  <meta name="theme-color" content="#020617">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              gold: '#d97706',
+              navy: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased flex items-center justify-center p-4">
+  <div class="w-full max-w-lg bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-11 h-11 rounded-xl bg-brand-600/20 border border-brand-500/30 flex items-center justify-center text-brand-500">
+        <i data-lucide="file-up" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h1 class="font-display text-xl font-bold tracking-tight text-white">North Forbes Realty</h1>
+        <p class="text-xs text-slate-400">White Form Drop Portal • 24-Hour 4PH Encoding</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="dropForm" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Team *</label>
+        <select id="team" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500">
+          <option value="">Select your team...</option>
+          <option value="Team - Cassia">Team - Cassia (AM Rowena Comilang)</option>
+          <option value="Team - Jaguar">Team - Jaguar (AM Julius Egipto)</option>
+          <option value="Team - Typhoon">Team - Typhoon (AM Lorelie Se)</option>
+          <option value="Team - Unicorn">Team - Unicorn (AM Ulat)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Buyer Full Name *</label>
+        <input id="buyerName" type="text" required placeholder="e.g. DELA CRUZ, JUAN M." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Agent (SC) Name *</label>
+          <input id="scName" type="text" required placeholder="Your full name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">AM Name</label>
+          <input id="amName" type="text" placeholder="Agency Manager" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">12-Digit Pag-IBIG MID</label>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
+            <input id="noMid" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-0">
+            No MID yet
+          </label>
+        </div>
+        <input id="pagibigMid" type="text" maxlength="14" placeholder="1234-5678-9012" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">White Form Photo / PDF *</label>
+        <label id="dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl cursor-pointer bg-slate-950/60 transition">
+          <i data-lucide="upload-cloud" class="w-7 h-7 text-slate-400 mb-1.5"></i>
+          <span id="fileLabel" class="text-xs text-slate-400 text-center px-4">Tap to select or drop White Form (.jpg, .png, .pdf)</span>
+          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="hidden">
+        </label>
+      </div>
+
+      <button id="submitBtn" type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-brand-600/20">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        Submit White Form
+      </button>
+    </form>
+
+    <!-- Status -->
+    <div id="statusBox" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium"></div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyGg1tRCxDBlhK23_rctuyFiUYroIVglUvF3LcCIVMf-OSO_j0ckKHUK3s5sLfhjGqP/exec';
+
+    const noMid = document.getElementById('noMid');
+    const midInput = document.getElementById('pagibigMid');
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const statusBox = document.getElementById('statusBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    noMid.addEventListener('change', () => {
+      midInput.disabled = noMid.checked;
+      midInput.value = noMid.checked ? 'No MID yet' : '';
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        fileLabel.textContent = fileInput.files[0].name;
+        fileLabel.classList.add('text-emerald-400');
+      }
+    });
+
+    document.getElementById('dropForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        showStatus('Please paste your deployed Apps Script Web App URL in index.html first.', false);
+        return;
+      }
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Uploading & Encoding...';
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64 = reader.result.split(',')[1];
+        const payload = {
+          team: document.getElementById('team').value,
+          buyerName: document.getElementById('buyerName').value,
+          scName: document.getElementById('scName').value,
+          amName: document.getElementById('amName').value,
+          pagibigMid: midInput.value || 'No MID yet',
+          fileName: file.name,
+          mimeType: file.type || 'image/jpeg',
+          fileBase64: base64
+        };
+
+        try {
+          const res = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.ok) {
+            showStatus(`✅ Saved to Drive (${data.savedName}) & encoded in North Forbes Realty sheet!`, true);
+            document.getElementById('dropForm').reset();
+            fileLabel.textContent = 'Tap to select or drop White Form (.jpg, .png, .pdf)';
+            fileLabel.classList.remove('text-emerald-400');
+          } else {
+            showStatus('❌ Error: ' + (data.error || 'Upload failed'), false);
+          }
+        } catch (err) {
+          showStatus('❌ Network error: ' + err.message, false);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Submit White Form';
+          lucide.createIcons();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function showStatus(msg, ok) {
+      statusBox.textContent = msg;
+      statusBox.className = `mt-4 p-3.5 rounded-xl text-xs font-medium ${ok ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300' : 'bg-red-500/10 border border-red-500/30 text-red-300'}`;
+      statusBox.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

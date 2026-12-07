@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>North Forbes Realty — White Form Drop Portal</title>
+  <title>North Forbes Realty â€” White Form Drop Portal</title>
   <meta name="theme-color" content="#020617">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -42,7 +42,7 @@
       </div>
       <div>
         <h1 class="font-display text-xl font-bold tracking-tight text-white">North Forbes Realty</h1>
-        <p class="text-xs text-slate-400">White Form Drop Portal • 24-Hour 4PH Encoding</p>
+        <p class="text-xs text-slate-400">White Form Drop Portal â€¢ 24-Hour 4PH Encoding</p>
       </div>
     </div>
 
@@ -60,6 +60,7 @@
           <option value="Team Unicorn">Team Unicorn</option>
           <option value="Team Thypoon">Team Thypoon</option>
           <option value="Team Cassia">Team Cassia</option>
+          <option value="Team Archas">Team Archas</option>
           <option value="Unknown Team">Unknown Team</option>
         </select>
       </div>
@@ -168,15 +169,15 @@
           });
           const data = await res.json();
           if (data.ok) {
-            showStatus(`✅ Saved to Drive (${data.savedName}) & encoded in North Forbes Realty sheet!`, true);
+            showStatus(`âœ… Saved to Drive (${data.savedName}) & encoded in North Forbes Realty sheet!`, true);
             document.getElementById('dropForm').reset();
             fileLabel.textContent = 'Tap to select or drop White Form (.jpg, .png, .pdf)';
             fileLabel.classList.remove('text-emerald-400');
           } else {
-            showStatus('❌ Error: ' + (data.error || 'Upload failed'), false);
+            showStatus('âŒ Error: ' + (data.error || 'Upload failed'), false);
           }
         } catch (err) {
-          showStatus('❌ Network error: ' + err.message, false);
+          showStatus('âŒ Network error: ' + err.message, false);
         } finally {
           submitBtn.disabled = false;
           submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Submit White Form';

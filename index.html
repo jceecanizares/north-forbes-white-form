@@ -3,13 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>North Forbes Realty â€” White Form Drop Portal</title>
+  <title>North Forbes Realty — Official White Form Assistant (Deca Homes Urdaneta)</title>
+  <meta name="description" content="Official North Forbes Realty & Deca Gold White Form Assistant for all teams. Replace Group Chat photo drops with R.A. 10173 compliant encrypted intake, 4PH validation, and direct Google Drive/Sheet sync.">
   <meta name="theme-color" content="#020617">
+
+  <script>
+    if (localStorage.getItem('nf_wf_theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.9/dist/pdf-lib.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -17,181 +29,1066 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif']
           },
           colors: {
             brand: {
-              500: '#ef4444',
-              600: '#dc2626',
-              700: '#b91c1c',
-              gold: '#d97706',
-              navy: '#0f172a',
+              crimson: '#8B0000',
+              ruby: '#a81c1c',
+              gold: '#D4AF37',
+              dark: '#0B0F19'
             }
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased flex items-center justify-center p-4">
-  <div class="w-full max-w-lg bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8">
-    <!-- Header -->
-    <div class="flex items-center gap-3 mb-6">
-      <div class="w-11 h-11 rounded-xl bg-brand-600/20 border border-brand-500/30 flex items-center justify-center text-brand-500">
-        <i data-lucide="file-up" class="w-6 h-6"></i>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-red-700 selection:text-white transition-colors duration-150">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900 border-b border-slate-800 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1 border border-slate-700 shadow flex items-center justify-center shrink-0">
+            <img src="logo-deca-homes-square.jpg" alt="Deca Homes Logo" class="w-full h-full object-contain" onerror="this.style.display='none'">
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-xs sm:text-base font-bold tracking-tight text-white font-display whitespace-nowrap">
+                North Forbes Realty
+              </h1>
+              <span class="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold bg-emerald-950/90 text-emerald-300 border border-emerald-700/80 px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
+                <i data-lucide="shield-check" class="w-3 h-3 text-emerald-400"></i>
+                <span class="hidden sm:inline">Official 4PH Team Portal</span>
+                <span class="sm:hidden">RA 10173</span>
+              </span>
+            </div>
+            <p class="text-[10px] text-slate-400 truncate">Deca Homes Urdaneta • Deca Gold Realty / 8990 Holdings</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-1.5 w-full sm:w-auto">
+          <button type="button" onclick="openSecurityModal()" class="px-2 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 flex items-center gap-1 text-xs font-semibold transition" title="R.A. 10173 Privacy & Official Verification">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span class="hidden md:inline">RA 10173 Policy</span>
+          </button>
+          <button type="button" id="theme-toggle" onclick="toggleTheme()" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1 transition" title="Toggle Light / Dark Theme">
+            <i id="theme-toggle-icon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+            <span id="theme-toggle-label" class="hidden sm:inline text-[11px]">Dark</span>
+          </button>
+          <button type="button" onclick="openCloudSettingsModal()" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1 transition" title="Apps Script Webhook Settings">
+            <i data-lucide="cloud" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span class="hidden md:inline text-[11px]">Apps Script</span>
+          </button>
+          <button type="button" onclick="openAbsorbChatModal()" class="px-2.5 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 flex items-center gap-1 transition" title="Paste Messenger buyer reply to auto-fill">
+            <i data-lucide="clipboard-paste" class="w-3 h-3 text-amber-400"></i>
+            <span class="hidden sm:inline">Absorb Chat</span>
+            <span class="sm:hidden">Absorb</span>
+          </button>
+          <button type="button" onclick="fillSampleData()" class="px-2.5 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg bg-red-950/80 hover:bg-red-900 text-rose-200 border border-red-800/70 flex items-center gap-1 transition" title="Fill sample data for testing">
+            <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i>
+            <span>Sample</span>
+          </button>
+        </div>
       </div>
-      <div>
-        <h1 class="font-display text-xl font-bold tracking-tight text-white">North Forbes Realty</h1>
-        <p class="text-xs text-slate-400">White Form Drop Portal â€¢ 24-Hour 4PH Encoding</p>
+
+      <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] sm:text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <span>Active Attribution: <strong id="headerAttributionBadge" class="text-amber-300">Not Selected Yet (Required in Step 1)</strong></span>
+        <span>Broker: <strong class="text-slate-200">Vladimer S. Pandila</strong> • IT Ops: <strong class="text-slate-200">JC Cañizares</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full flex flex-col">
+
+    <!-- R.A. 10173 ZERO-GC-LEAK COMPLIANCE BANNER -->
+    <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/40 shadow-md">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 class="text-xs sm:text-sm font-bold text-white">R.A. 10173 Data Privacy Lock — No Raw White Forms in Group Chats</h3>
+            <span class="text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Direct Team Sheet + Drive Sync</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-1 leading-snug">
+            Replace raw photo drops in Messenger GCs. Submitting here routes directly into your Team's private Google Drive folder &amp; North Forbes Team Sheet tab and generates clean <code class="text-amber-300 font-mono">deca_encode.py</code> JSON. Never post raw buyer MIDs, birthdates, phone numbers, or addresses in open Group Chats.
+          </p>
+        </div>
       </div>
     </div>
 
-    <!-- Form -->
-    <form id="dropForm" class="space-y-4">
-      <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Team *</label>
-        <select id="team" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500">
-          <option value="">Select your team...</option>
-          <option value="Team Jade Summit">Team Jade Summit</option>
-          <option value="Team Arise Shine">Team Arise Shine</option>
-          <option value="Team Jaguar">Team Jaguar</option>
-          <option value="Team Dream Builder">Team Dream Builder</option>
-          <option value="Team Charlie">Team Charlie</option>
-          <option value="Team Unicorn">Team Unicorn</option>
-          <option value="Team Thypoon">Team Thypoon</option>
-          <option value="Team Cassia">Team Cassia</option>
-          <option value="Team Archas">Team Archas</option>
-          <option value="Unknown Team">Unknown Team</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Buyer Full Name *</label>
-        <input id="buyerName" type="text" required placeholder="e.g. DELA CRUZ, JUAN M." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Agent (SC) Name *</label>
-          <input id="scName" type="text" required placeholder="Your full name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+    <!-- HERO BATCH 2 & 4PH REFERENCE CARD -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm mb-5">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex-1">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-rose-300 border border-red-200 dark:border-red-900/60 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 mr-1.5 animate-pulse"></span> All-Teams Digital Principal Beneficiary Assistant
+          </span>
+          <h2 class="text-base sm:text-xl font-bold font-display text-slate-900 dark:text-white leading-tight">
+            North Forbes Realty — Deca Homes Urdaneta White Form
+          </h2>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+            Strict Team / AM / SC attribution + exact 12-digit MID, PH mobile, email, and 4PH portal validation prior to encoding.
+          </p>
         </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">AM Name</label>
-          <input id="amName" type="text" placeholder="Agency Manager" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+
+        <div class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-col gap-2 p-3 sm:p-0 bg-slate-50 dark:bg-slate-800/60 sm:bg-transparent rounded-xl sm:border-l sm:border-slate-200 dark:sm:border-slate-800 sm:pl-5 shrink-0">
+          <div class="text-left sm:text-right">
+            <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Est. Monthly (Batch 2):</span>
+            <span class="text-sm sm:text-lg font-extrabold text-red-600 dark:text-rose-400 font-display block whitespace-nowrap">~₱4,826.26 <span class="text-xs font-semibold">/mo*</span></span>
+            <span class="text-[9px] text-slate-500 dark:text-slate-400 block">3% Pag-IBIG 4PH Estimate</span>
+          </div>
+          <div class="text-right flex flex-col items-end justify-center">
+            <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Total Cash Outlay:</span>
+            <span class="inline-flex items-center text-[10px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-700 px-2 py-0.5 rounded-full mt-0.5">
+              ₱15,000 Outlay
+            </span>
+            <span class="text-[9px] text-emerald-600 dark:text-emerald-400 mt-0.5">₱5K RF + 4×₱2.5K Equity</span>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">12-Digit Pag-IBIG MID</label>
-          <label class="inline-flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
-            <input id="noMid" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-0">
-            No MID yet
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 text-center">
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/60">
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Location</span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200">Brgy. Nancayasan</span>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/60">
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Batch 2 TCP / Loan</span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200">₱1.06M / ₱1.045M</span>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/60">
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 block">8th Decile Ceiling</span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200">≤ ₱34,685.83/mo</span>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/60">
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Developer</span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200">8990 Holdings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP PROGRESS TABS -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 shadow-sm mb-6">
+      <div class="grid grid-cols-4 gap-1 text-xs">
+        <button type="button" onclick="goToStep(1)" id="step-btn-1" class="py-2 px-1 rounded-xl font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-red-600 text-white shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white text-red-600 font-black flex items-center justify-center text-[11px]">1</span>
+          <span class="truncate">Team &amp; Buyer</span>
+        </button>
+        <button type="button" onclick="goToStep(2)" id="step-btn-2" class="py-2 px-1 rounded-xl font-semibold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-200 text-slate-900 font-black border border-slate-300 flex items-center justify-center text-[11px]">2</span>
+          <span class="truncate">Work &amp; Income</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" id="step-btn-3" class="py-2 px-1 rounded-xl font-semibold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-200 text-slate-900 font-black border border-slate-300 flex items-center justify-center text-[11px]">3</span>
+          <span class="truncate">Spouse</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" id="step-btn-4" class="py-2 px-1 rounded-xl font-semibold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-200 text-slate-900 font-black border border-slate-300 flex items-center justify-center text-[11px]">4</span>
+          <span class="truncate">Sign &amp; Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div id="form-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm scroll-mt-20">
+
+      <!-- ==============================================
+           STEP 1: TEAM ATTRIBUTION & PRINCIPAL BUYER
+           ============================================== -->
+      <section id="step-1" class="space-y-5">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center text-xs font-black shrink-0">1</span>
+              <span>Team Attribution &amp; Principal Beneficiary</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">All attribution &amp; 4PH portal fields are strictly validated before encoding.</p>
+          </div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Step 1 of 4</span>
+        </div>
+
+        <!-- REQUIRED NORTH FORBES TEAM ATTRIBUTION CARD (NO BLANK DEFAULTS) -->
+        <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border-2 border-amber-400/70 dark:border-amber-600/60 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+                <span>North Forbes Team Attribution (Strictly Required — No Blank Defaults)</span>
+              </h4>
+              <p class="text-[11px] text-amber-800 dark:text-amber-300/90 mt-0.5">
+                Protects commission credit on both Google Sheet &amp; White Form PDF. Never leaves Team, AM, or SC blank.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="saveMyAttributionDefaults()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 border border-amber-500/50 text-[11px] font-bold transition" title="Save your Team / AM / SC locally on this phone/PC">
+                Remember Me
+              </button>
+              <button type="button" onclick="clearSavedAttributionDefaults()" class="px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-semibold transition" title="Clear saved attribution">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="teamName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Team Name *</label>
+              <select id="teamName" onchange="handleTeamChange()" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+                <option value="">-- SELECT NORTH FORBES TEAM (REQUIRED) --</option>
+                <option value="Team - Cassia">Team - Cassia</option>
+                <option value="Team - Arise Shine">Team - Arise Shine</option>
+                <option value="Team - Archas">Team - Archas</option>
+                <option value="Team - Charlie">Team - Charlie</option>
+                <option value="Team - Dream Builder">Team - Dream Builder</option>
+                <option value="Team - Jade Summit">Team - Jade Summit</option>
+                <option value="Team - Jaguar">Team - Jaguar</option>
+                <option value="Team - Typhoon">Team - Typhoon</option>
+                <option value="Team - Unicorn">Team - Unicorn</option>
+                <option value="OTHER">Other North Forbes Team (Specify)</option>
+                <option value="NONE / DIRECT INQUIRY">None / Direct Inquiry (Confirmed Direct)</option>
+              </select>
+            </div>
+
+            <div id="customTeamWrap" class="hidden">
+              <label for="teamNameCustom" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Specify Team Name *</label>
+              <input type="text" id="teamNameCustom" placeholder="E.G. TEAM - ALPHA" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+
+            <div>
+              <label for="amName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Agency Manager (AM) Name *</label>
+              <input type="text" id="amName" placeholder="FULL NAME OF AGENCY MANAGER" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+            </div>
+
+            <div>
+              <label for="scName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Sales Consultant (SC) Name *</label>
+              <input type="text" id="scName" placeholder="FULL NAME OF SALES CONSULTANT" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+            </div>
+
+            <div>
+              <label for="scContact" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">SC Mobile (Optional Callback)</label>
+              <input type="tel" id="scContact" placeholder="09XX XXX XXXX" maxlength="13" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+
+          <div id="directInquiryConfirmWrap" class="hidden p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/40">
+            <label class="inline-flex items-start gap-2 text-xs text-amber-200 cursor-pointer font-semibold">
+              <input type="checkbox" id="directInquiryConfirmed" onchange="handleDirectInquiryConfirm()" class="mt-0.5 rounded text-amber-500">
+              <span>I explicitly confirm this is an agreed <strong>None / Direct Inquiry</strong> (no Team, AM, or SC attached).</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- FB / Messenger Name -->
+        <div class="p-3.5 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-xl">
+          <label for="fbName" class="block text-xs font-bold text-blue-950 dark:text-blue-200 mb-1 flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
+            <span>Buyer Facebook / Messenger Name (For Sheet Tracking)</span>
+          </label>
+          <input type="text" id="fbName" placeholder="E.G. JUAN DELA CRUZ (MESSENGER NAME)" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-lg">
+        </div>
+
+        <!-- Name Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <div>
+            <label for="surname" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Last Name (Apelyido) *</label>
+            <input type="text" id="surname" placeholder="DELA CRUZ" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="firstName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">First Name (Pangalan) *</label>
+            <input type="text" id="firstName" placeholder="JUAN" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="middleName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Middle Name</label>
+            <input type="text" id="middleName" placeholder="SANTOS (LEAVE BLANK IF NONE)" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+          </div>
+          <div>
+            <label for="nameExt" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Name Ext.</label>
+            <select id="nameExt" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+              <option value="">NONE</option>
+              <option value="JR">JR</option>
+              <option value="SR">SR</option>
+              <option value="II">II</option>
+              <option value="III">III</option>
+              <option value="IV">IV</option>
+              <option value="V">V</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- DOB 3-Segment Picker -->
+        <div>
+          <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Date of Birth (MM/DD/YYYY) *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="dob-month" onchange="syncDateOfBirth('principal')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+              <option value="">Month</option>
+              <option value="01">01 - Jan</option><option value="02">02 - Feb</option><option value="03">03 - Mar</option>
+              <option value="04">04 - Apr</option><option value="05">05 - May</option><option value="06">06 - Jun</option>
+              <option value="07">07 - Jul</option><option value="08">08 - Aug</option><option value="09">09 - Sep</option>
+              <option value="10">10 - Oct</option><option value="11">11 - Nov</option><option value="12">12 - Dec</option>
+            </select>
+            <select id="dob-day" onchange="syncDateOfBirth('principal')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+              <option value="">Day</option>
+            </select>
+            <select id="dob-year" onchange="syncDateOfBirth('principal')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+              <option value="">Year</option>
+            </select>
+          </div>
+          <input type="hidden" id="dob" value="">
+          <div id="age-badge" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Select month, day, and year of birth.</div>
+        </div>
+
+        <!-- Gender & Maiden Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="gender" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Gender (Kasarian) *</label>
+            <select id="gender" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+              <option value="">-- SELECT GENDER --</option>
+              <option value="Male">MALE</option>
+              <option value="Female">FEMALE</option>
+            </select>
+          </div>
+          <div>
+            <label for="maidenName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Maiden Name (If Married Female, else N/A)</label>
+            <input type="text" id="maidenName" placeholder="MAIDEN SURNAME OR N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+          </div>
+        </div>
+
+        <!-- Pag-IBIG Membership & Strict 12-Digit MID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Active Pag-IBIG Member? *</label>
+            <div class="flex items-center space-x-6 py-2">
+              <label class="inline-flex items-center text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="radio" name="pagibigMember" value="YES" checked class="text-red-600 focus:ring-red-500 mr-2">
+                <span>Yes (Active Member)</span>
+              </label>
+              <label class="inline-flex items-center text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="radio" name="pagibigMember" value="NO" class="text-red-600 focus:ring-red-500 mr-2">
+                <span>No (Needs Registration)</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label for="pagibigMid" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Pag-IBIG MID Number (Exact 12 Digits) *</label>
+            <input type="text" id="pagibigMid" placeholder="1212-3456-7890" maxlength="14" oninput="formatMID(this)" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl tracking-wide" required>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Required for 4PH verification (Virtual Pag-IBIG / MDF / Loyalty Card).</p>
+          </div>
+        </div>
+
+        <!-- Mobile, Email, Marital Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="contact" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">PH Mobile Number *</label>
+            <input type="tel" id="contact" placeholder="0917 123 4567" maxlength="16" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="email" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Email Address *</label>
+            <input type="email" id="email" placeholder="BUYER@GMAIL.COM" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="maritalStatus" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Marital Status *</label>
+            <select id="maritalStatus" onchange="handleMaritalChange()" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+              <option value="Single">SINGLE</option>
+              <option value="Married">MARRIED</option>
+              <option value="Widowed">WIDOWED</option>
+              <option value="Separated">SEPARATED</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Structured Address (Required for deca_encode.py Location Cascade + White Form) -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-3">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i>
+            <span>Present Home Address (Matched for Pag-IBIG 4PH Portal)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regionSubstr" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Region *</label>
+              <select id="regionSubstr" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl" required>
+                <option value="ILOCOS">REGION I (ILOCOS REGION)</option>
+                <option value="CAR">CAR (CORDILLERA)</option>
+                <option value="CAGAYAN">REGION II (CAGAYAN VALLEY)</option>
+                <option value="CENTRAL LUZON">REGION III (CENTRAL LUZON)</option>
+                <option value="NCR">NCR (METRO MANILA)</option>
+                <option value="CALABARZON">REGION IV-A (CALABARZON)</option>
+                <option value="MIMAROPA">MIMAROPA</option>
+                <option value="BICOL">REGION V (BICOL)</option>
+                <option value="WESTERN VISAYAS">REGION VI (WESTERN VISAYAS)</option>
+                <option value="CENTRAL VISAYAS">REGION VII (CENTRAL VISAYAS)</option>
+                <option value="EASTERN VISAYAS">REGION VIII (EASTERN VISAYAS)</option>
+                <option value="ZAMBOANGA">REGION IX (ZAMBOANGA)</option>
+                <option value="NORTHERN MINDANAO">REGION X (NORTHERN MINDANAO)</option>
+                <option value="DAVAO">REGION XI (DAVAO)</option>
+                <option value="SOCCSKSARGEN">REGION XII (SOCCSKSARGEN)</option>
+                <option value="CARAGA">REGION XIII (CARAGA)</option>
+                <option value="BARMM">BARMM</option>
+              </select>
+            </div>
+            <div>
+              <label for="provinceSubstr" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Province *</label>
+              <input type="text" id="provinceSubstr" placeholder="PANGASINAN" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl" required>
+            </div>
+            <div>
+              <label for="municipalitySubstr" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">City / Municipality *</label>
+              <input type="text" id="municipalitySubstr" placeholder="URDANETA" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl" required>
+            </div>
+            <div>
+              <label for="barangaySubstr" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Barangay *</label>
+              <input type="text" id="barangaySubstr" placeholder="NANCAYASAN" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl" required>
+            </div>
+          </div>
+          <div>
+            <label for="streetAddress" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">House No. / Street / Sitio (Optional)</label>
+            <input type="text" id="streetAddress" placeholder="ZONE 3 / LOT 4 / STREET NAME" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+          </div>
+        </div>
+
+        <div id="step1-error" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-400 text-xs font-semibold text-red-700 dark:text-rose-200"></div>
+
+        <div class="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="validateStep1()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+            <span>Next (Work &amp; Income)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           STEP 2: WORK, EMPLOYMENT & INCOME
+           ============================================== -->
+      <section id="step-2" class="space-y-5 hidden">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4 text-red-600 dark:text-rose-400"></i>
+              <span>Employment &amp; 4PH Income Qualification</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Exact categories mapped for <code class="font-mono text-amber-500">deca_encode.py</code> Pag-IBIG Part 2 automation.</p>
+          </div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Step 2 of 4</span>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/30 via-slate-900 to-slate-900 border border-amber-500/40 text-xs text-slate-300">
+          <div class="font-bold text-amber-400 flex items-center gap-2 mb-2">
+            <i data-lucide="badge-percent" class="w-4 h-4"></i>
+            <span>4PH Batch 2 Screening Benchmarks (Pangasinan)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700/60">
+              <span class="text-slate-400 block">Local Employed</span>
+              <span class="text-white font-bold">₱13,789.31 – ₱34,685.83/mo</span>
+              <span class="text-[10px] text-slate-400 block">35% floor to 8th Decile ceiling</span>
+            </div>
+            <div class="p-2 rounded-xl bg-emerald-950/40 border border-emerald-500/40">
+              <span class="text-emerald-400 block">OFW (Land / Sea)</span>
+              <span class="text-emerald-300 font-extrabold">NO INCOME CEILING</span>
+              <span class="text-[10px] text-emerald-400/80 block">Requires Country + PH Auth. Rep</span>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700/60">
+              <span class="text-slate-400 block">Self-Employed / Business</span>
+              <span class="text-white font-bold">DTI / Mayor's Permit + ITR</span>
+              <span class="text-[10px] text-slate-400 block">Or 12-mo Bank/Remittance proof</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="empCatSubstr" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Employment Category (4PH) *</label>
+            <select id="empCatSubstr" onchange="updateTrackRequirements()" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+              <option value="EMPLOYED - PRIVATE">EMPLOYED - PRIVATE</option>
+              <option value="EMPLOYED - GOVERNMENT">EMPLOYED - GOVERNMENT</option>
+              <option value="SELF-EMPLOYED">SELF-EMPLOYED</option>
+              <option value="OFW">OFW (OVERSEAS FILIPINO WORKER)</option>
+            </select>
+          </div>
+          <div>
+            <label for="workSubstr" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Source of Income (4PH) *</label>
+            <select id="workSubstr" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+              <option value="SALARY">SALARY</option>
+              <option value="BUSINESS">BUSINESS</option>
+              <option value="TRANSPORT FRANCHISE">TRANSPORT FRANCHISE</option>
+              <option value="COMMISSION">COMMISSION</option>
+              <option value="PRACTICE OF PROFESSION">PRACTICE OF PROFESSION</option>
+              <option value="REMITTANCE">REMITTANCE</option>
+            </select>
+          </div>
+          <div>
+            <label for="empStatus" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Employment Status *</label>
+            <select id="empStatus" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+              <option value="PERMANENT / REGULAR">PERMANENT / REGULAR</option>
+              <option value="CONTRACTUAL">CONTRACTUAL</option>
+              <option value="PROBATIONARY">PROBATIONARY</option>
+              <option value="PART-TIME / TEMPORARY">PART-TIME / TEMPORARY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="employer" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Employer / Business Name *</label>
+            <input type="text" id="employer" placeholder="COMPANY OR BUSINESS NAME" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="workPlace" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Place of Work / Business *</label>
+            <input type="text" id="workPlace" placeholder="CITY / PROVINCE / COUNTRY" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="occupation" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Occupation / Designation *</label>
+            <input type="text" id="occupation" placeholder="E.G. STAFF / TEACHER / VA / DRIVER" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+          </div>
+          <div>
+            <label for="income" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Gross Monthly Income (PHP) *</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-500">₱</span>
+              <input type="number" id="income" placeholder="22000" min="1000" step="100" oninput="evaluateIncomeCeiling()" class="w-full pl-8 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl" required>
+            </div>
+            <div id="income-feedback" class="text-[11px] mt-1.5 text-slate-500 dark:text-slate-400">
+              Enter basic pay or gross monthly income in PHP.
+            </div>
+          </div>
+        </div>
+
+        <div id="track-guidance-box" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-red-600 dark:text-rose-400 flex-shrink-0 mt-0.5"></i>
+          <div id="track-guidance-text">
+            <strong>Private Employee:</strong> Prepare 1-month latest payslip, COEC, and Pag-IBIG MDF.
+          </div>
+        </div>
+
+        <!-- OFW COUNTRY & AUTHORIZED REPRESENTATIVE (STRICTLY SPLIT FIELDS FOR deca_encode.py) -->
+        <div id="ofw-representative-box" class="hidden p-4 rounded-2xl bg-emerald-950/20 dark:bg-emerald-950/35 border-2 border-emerald-500/40 space-y-4">
+          <div class="border-b border-emerald-500/20 pb-2">
+            <h4 class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+              <span>OFW Country &amp; Authorized Representative in PH (Required for 4PH Portal)</span>
+            </h4>
+          </div>
+          <div>
+            <label for="ofwCountry" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">OFW Country Abroad *</label>
+            <input type="text" id="ofwCountry" placeholder="E.G. SAUDI ARABIA / UNITED ARAB EMIRATES / HONG KONG / SINGAPORE" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="ofwRepLastName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. Last Name *</label>
+              <input type="text" id="ofwRepLastName" placeholder="DELA CRUZ" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="ofwRepFirstName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. First Name *</label>
+              <input type="text" id="ofwRepFirstName" placeholder="MARIA" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="ofwRepMiddleName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. Middle Name</label>
+              <input type="text" id="ofwRepMiddleName" placeholder="REYES (OPTIONAL)" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="ofwRepRelation" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Relationship *</label>
+              <select id="ofwRepRelation" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+                <option value="">-- SELECT --</option>
+                <option value="SPOUSE">SPOUSE</option>
+                <option value="PARENT">PARENT</option>
+                <option value="CHILD">CHILD</option>
+                <option value="SIBLING">SIBLING</option>
+                <option value="RELATIVE">RELATIVE</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+            </div>
+            <div>
+              <label for="ofwRepContact" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. PH Mobile *</label>
+              <input type="tel" id="ofwRepContact" placeholder="0919 123 4567" maxlength="16" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="ofwRepEmail" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. Email *</label>
+              <input type="email" id="ofwRepEmail" placeholder="REP@GMAIL.COM" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+          <div>
+            <label for="ofwRepAddress" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Rep. Address in Philippines *</label>
+            <input type="text" id="ofwRepAddress" placeholder="BARANGAY, MUNICIPALITY/CITY, PROVINCE" class="uppercase-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+          </div>
+        </div>
+
+        <div id="step2-error" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-400 text-xs font-semibold text-red-700 dark:text-rose-200"></div>
+
+        <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="goToStep(1)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" onclick="validateStep2()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+            <span>Next (Spouse / Signature)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           STEP 3: SPOUSE DETAILS (CONDITIONAL)
+           ============================================== -->
+      <section id="step-3" class="space-y-5 hidden">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4 text-red-600 dark:text-rose-400"></i>
+              <span>Spouse Information (Required Only If Married)</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pag-IBIG Part 2 automatically requires spouse details when Marital Status is Married.</p>
+          </div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Step 3 of 4</span>
+        </div>
+
+        <div id="single-skip-notice" class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-center py-8 hidden">
+          <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-500 mx-auto mb-2"></i>
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white">Buyer is Not Married — Spouse Section Skipped</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Proceed directly to Digital Signature &amp; Team Submission.</p>
+          <button type="button" onclick="goToStep(4)" class="mt-4 px-6 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition">
+            Go to Signature (Step 4) &rarr;
+          </button>
+        </div>
+
+        <div id="spouse-fields-container" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+            <div>
+              <label for="spouseSurname" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Last Name *</label>
+              <input type="text" id="spouseSurname" placeholder="DELA CRUZ" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseFirstName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse First Name *</label>
+              <input type="text" id="spouseFirstName" placeholder="MARIA" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseMiddleName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Middle Name</label>
+              <input type="text" id="spouseMiddleName" placeholder="GARCIA" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseNameExt" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Name Ext.</label>
+              <input type="text" id="spouseNameExt" placeholder="N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Date of Birth (MM/DD/YYYY) *</label>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="spouse-dob-month" onchange="syncDateOfBirth('spouse')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+                <option value="">Month</option>
+                <option value="01">01 - Jan</option><option value="02">02 - Feb</option><option value="03">03 - Mar</option>
+                <option value="04">04 - Apr</option><option value="05">05 - May</option><option value="06">06 - Jun</option>
+                <option value="07">07 - Jul</option><option value="08">08 - Aug</option><option value="09">09 - Sep</option>
+                <option value="10">10 - Oct</option><option value="11">11 - Nov</option><option value="12">12 - Dec</option>
+              </select>
+              <select id="spouse-dob-day" onchange="syncDateOfBirth('spouse')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+                <option value="">Day</option>
+              </select>
+              <select id="spouse-dob-year" onchange="syncDateOfBirth('spouse')" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl">
+                <option value="">Year</option>
+              </select>
+            </div>
+            <input type="hidden" id="spouseDob" value="">
+            <div id="spouse-age-badge" class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Select spouse birth date.</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="spouseGender" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Gender *</label>
+              <select id="spouseGender" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+                <option value="">-- SELECT --</option>
+                <option value="Male">MALE</option>
+                <option value="Female">FEMALE</option>
+              </select>
+            </div>
+            <div>
+              <label for="spouseMaidenName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Maiden Name (or N/A)</label>
+              <input type="text" id="spouseMaidenName" placeholder="N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Pag-IBIG Member?</label>
+              <div class="flex items-center space-x-5 py-2">
+                <label class="inline-flex items-center text-xs cursor-pointer">
+                  <input type="radio" name="spousePagibigMember" value="YES" class="mr-1.5"><span>Yes</span>
+                </label>
+                <label class="inline-flex items-center text-xs cursor-pointer">
+                  <input type="radio" name="spousePagibigMember" value="NO" checked class="mr-1.5"><span>No</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="spousePagibigMid" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Pag-IBIG MID (If Member)</label>
+              <input type="text" id="spousePagibigMid" placeholder="1212-3456-7890" maxlength="14" oninput="formatMID(this)" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spousePersonalContact" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Mobile</label>
+              <input type="tel" id="spousePersonalContact" placeholder="0919 123 4567" maxlength="16" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spousePersonalEmail" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Email</label>
+              <input type="email" id="spousePersonalEmail" placeholder="SPOUSE@GMAIL.COM" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Spouse Present Address</span>
+              <button type="button" onclick="copyAddressToSpouse()" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i> Same as Principal
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="spouseRegionSubstr" placeholder="REGION (E.G. ILOCOS)" class="uppercase-input w-full px-3 py-2 text-xs rounded-xl">
+              <input type="text" id="spouseProvinceSubstr" placeholder="PROVINCE (E.G. PANGASINAN)" class="uppercase-input w-full px-3 py-2 text-xs rounded-xl">
+              <input type="text" id="spouseMunicipalitySubstr" placeholder="CITY / MUNICIPALITY" class="uppercase-input w-full px-3 py-2 text-xs rounded-xl">
+              <input type="text" id="spouseBarangaySubstr" placeholder="BARANGAY" class="uppercase-input w-full px-3 py-2 text-xs rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="spouseWorkSubstr" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Source of Income</label>
+              <select id="spouseWorkSubstr" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+                <option value="ALLOWANCE">ALLOWANCE / HOUSEWIFE / NONE</option>
+                <option value="SALARY">SALARY</option>
+                <option value="BUSINESS">BUSINESS</option>
+                <option value="REMITTANCE">REMITTANCE</option>
+              </select>
+            </div>
+            <div>
+              <label for="spouseIncome" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Monthly Income (0 if none)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-500">₱</span>
+                <input type="number" id="spouseIncome" placeholder="0" min="0" step="100" class="w-full pl-8 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+              </div>
+            </div>
+            <div>
+              <label for="spouseEmployer" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Employer / Business</label>
+              <input type="text" id="spouseEmployer" placeholder="COMPANY OR N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseWorkPlace" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Place of Work</label>
+              <input type="text" id="spouseWorkPlace" placeholder="CITY OR N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseHrName" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Employer HR Contact</label>
+              <input type="text" id="spouseHrName" placeholder="HR NAME OR N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div>
+              <label for="spouseHrContact" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Employer Phone</label>
+              <input type="text" id="spouseHrContact" placeholder="PHONE OR N/A" class="uppercase-input w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="spouseHrEmail" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Spouse Employer Email</label>
+              <input type="email" id="spouseHrEmail" placeholder="HR@COMPANY.COM OR N/A" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl">
+            </div>
+          </div>
+        </div>
+
+        <div id="step3-error" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-400 text-xs font-semibold text-red-700 dark:text-rose-200"></div>
+
+        <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" onclick="validateStep3()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+            <span>Next (Signature &amp; Submit)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           STEP 4: DIGITAL SIGNATURE, CONSENT & SUBMIT
+           ============================================== -->
+      <section id="step-4" class="space-y-5 hidden">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="pen-tool" class="w-4 h-4 text-red-600 dark:text-rose-400"></i>
+              <span>Digital Signature &amp; Team Sheet Submission</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sign inside the pad or upload a signature photo. Automatically syncs to North Forbes Drive &amp; Team Sheet.</p>
+          </div>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Step 4 of 4</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-600 dark:text-slate-300 font-semibold">Ink Color:</span>
+            <button type="button" onclick="setPenColor('#0a2254')" id="pen-blue-btn" class="px-3 py-1 rounded-lg border-2 border-blue-600 bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 font-bold flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#0a2254]"></span><span>Classic Blue</span>
+            </button>
+            <button type="button" onclick="setPenColor('#000000')" id="pen-black-btn" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-black"></span><span>Jet Black</span>
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Smooth Ink Flow</span>
+        </div>
+
+        <!-- Principal Signature -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-800 dark:text-slate-200">Principal Beneficiary Signature *</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer font-bold">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Upload Signature</span>
+                <input type="file" id="sigUpload-principal" accept="image/*" class="hidden" onchange="handleSignatureImageUpload(event, 'principal')">
+              </label>
+              <button type="button" onclick="drawSampleSignature('principal')" class="text-xs text-amber-600 dark:text-amber-400 hover:underline">Sample</button>
+              <button type="button" onclick="clearSignature('principal')" class="text-xs text-red-600 dark:text-rose-400 hover:underline">Clear</button>
+            </div>
+          </div>
+          <div id="principalSigWrap" class="rounded-2xl bg-white overflow-hidden shadow-inner p-1 sig-canvas-container">
+            <canvas id="sigCanvas" class="sig-canvas w-full h-40 bg-white block rounded-xl" width="1000" height="260"></canvas>
+          </div>
+          <div id="sigCleanupControls-principal" class="hidden p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-blue-900 dark:text-blue-200">Signature Auto-Clean &amp; Pen Thinning</span>
+              <span id="sigThinLabel-principal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">Thin Pen (2)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sigThinRange-principal" class="block text-[11px] font-semibold mb-1">Pen Thinness (0–4):</label>
+                <input type="range" id="sigThinRange-principal" min="0" max="4" step="1" value="2" oninput="reprocessUploadedSignature('principal')" class="w-full accent-blue-600 cursor-pointer">
+              </div>
+              <div>
+                <label for="sigThreshRange-principal" class="block text-[11px] font-semibold mb-1">Background Cleanup:</label>
+                <input type="range" id="sigThreshRange-principal" min="15" max="95" step="5" value="45" oninput="reprocessUploadedSignature('principal')" class="w-full accent-blue-600 cursor-pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spouse Signature -->
+        <div id="spouse-sig-wrapper" class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-800 dark:text-slate-200">Spouse Signature (Required when Married) *</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer font-bold">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Upload Signature</span>
+                <input type="file" id="sigUpload-spouse" accept="image/*" class="hidden" onchange="handleSignatureImageUpload(event, 'spouse')">
+              </label>
+              <button type="button" onclick="drawSampleSignature('spouse')" class="text-xs text-amber-600 dark:text-amber-400 hover:underline">Sample</button>
+              <button type="button" onclick="clearSignature('spouse')" class="text-xs text-red-600 dark:text-rose-400 hover:underline">Clear</button>
+            </div>
+          </div>
+          <div id="spouseSigWrap" class="rounded-2xl bg-white overflow-hidden shadow-inner p-1 sig-canvas-container">
+            <canvas id="spouseSigCanvas" class="sig-canvas w-full h-40 bg-white block rounded-xl" width="1000" height="260"></canvas>
+          </div>
+          <div id="sigCleanupControls-spouse" class="hidden p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-blue-900 dark:text-blue-200">Spouse Signature Auto-Clean</span>
+              <span id="sigThinLabel-spouse" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">Thin Pen (2)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sigThinRange-spouse" class="block text-[11px] font-semibold mb-1">Pen Thinness (0–4):</label>
+                <input type="range" id="sigThinRange-spouse" min="0" max="4" step="1" value="2" oninput="reprocessUploadedSignature('spouse')" class="w-full accent-blue-600 cursor-pointer">
+              </div>
+              <div>
+                <label for="sigThreshRange-spouse" class="block text-[11px] font-semibold mb-1">Background Cleanup:</label>
+                <input type="range" id="sigThreshRange-spouse" min="15" max="95" step="5" value="45" oninput="reprocessUploadedSignature('spouse')" class="w-full accent-blue-600 cursor-pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- R.A. 10173 Privacy & Consent -->
+        <div class="p-4 bg-emerald-950/20 dark:bg-emerald-950/35 rounded-xl border border-emerald-500/40 text-xs text-slate-700 dark:text-slate-200 space-y-2">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="privacyConsent" class="mt-0.5 rounded text-emerald-600" required>
+            <span>
+              <strong>R.A. 10173 Data Privacy Consent &amp; Anti-GC-Leak Pledge:</strong>
+              I certify that the buyer's information is true, voluntarily provided for Pag-IBIG 4PH evaluation at Deca Homes Urdaneta (Deca Gold Realty / North Forbes Realty), and will NOT be posted as raw images or personal details inside open Messenger Group Chats.
+            </span>
           </label>
         </div>
-        <input id="pagibigMid" type="text" maxlength="14" placeholder="1234-5678-9012" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-500">
+
+        <div id="step4-error" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-400 text-xs font-semibold text-red-700 dark:text-rose-200"></div>
+
+        <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" id="generateSubmitBtn" onclick="generateAndSubmitForm()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition">
+            <i data-lucide="file-check" class="w-4 h-4 text-amber-200"></i>
+            <span>Generate White Form &amp; Sync to Sheet</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <canvas id="renderCanvas" width="1792" height="2952" class="hidden"></canvas>
+
+  <!-- OUTPUT MODAL -->
+  <div id="outputModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">North Forbes White Form Generated</h3>
+            <p id="outputAttributionSubtitle" class="text-[11px] text-slate-400">Ready for 4PH Encoding</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeOutputModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
 
-      <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">White Form Photo / PDF *</label>
-        <label id="dropzone" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl cursor-pointer bg-slate-950/60 transition">
-          <i data-lucide="upload-cloud" class="w-7 h-7 text-slate-400 mb-1.5"></i>
-          <span id="fileLabel" class="text-xs text-slate-400 text-center px-4">Tap to select or drop White Form (.jpg, .png, .pdf)</span>
-          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="hidden">
-        </label>
+      <div class="p-4 overflow-y-auto flex-1 bg-slate-100 dark:bg-slate-950/50 flex flex-col items-center space-y-3">
+        <div id="cloudBackupNotice" class="w-full max-w-lg p-3 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 flex items-center justify-between text-xs text-emerald-200">
+          <div class="flex items-center gap-2">
+            <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="cloudBackupStatusText" class="text-[11px] font-semibold text-emerald-100">Dispatching to North Forbes Drive &amp; Team Sheet...</span>
+          </div>
+          <span id="cloudBackupBadge" class="text-[9px] font-extrabold uppercase bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 px-2 py-0.5 rounded-full">Sync</span>
+        </div>
+
+        <!-- Safe GC Receipt (Zero Personal Data) -->
+        <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/50 p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Safe Team GC Receipt (Zero PII — Post This in GC)
+            </span>
+            <button type="button" onclick="copyGcReceipt()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i> Copy Receipt
+            </button>
+          </div>
+          <pre id="gcReceiptText" class="text-[11px] font-mono text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 whitespace-pre-wrap select-all"></pre>
+        </div>
+
+        <!-- Preview Image -->
+        <div class="bg-white dark:bg-slate-900 p-2 rounded-2xl border-2 border-slate-300 dark:border-slate-700 shadow-lg max-w-lg w-full">
+          <img id="formPreviewImg" src="" alt="White Form Preview" class="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        </div>
+
+        <!-- deca_encode.py JSON Output -->
+        <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-300 dark:border-slate-700 p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="braces" class="w-4 h-4 text-amber-500"></i> <code class="font-mono">deca_encode.py</code> Ready JSON
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyEncodeJson()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copy JSON
+              </button>
+              <button type="button" onclick="downloadEncodeJson()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-[11px] flex items-center gap-1">
+                <i data-lucide="download" class="w-3 h-3"></i> .json
+              </button>
+            </div>
+          </div>
+          <pre id="encodeJsonPreviewText" class="text-[11px] font-mono text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 whitespace-pre-wrap break-words max-h-48 overflow-y-auto select-all"></pre>
+        </div>
       </div>
 
-      <button id="submitBtn" type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-brand-600/20">
-        <i data-lucide="send" class="w-4 h-4"></i>
-        Submit White Form
-      </button>
-    </form>
-
-    <!-- Status -->
-    <div id="statusBox" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium"></div>
+      <div class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" onclick="downloadImage()" class="px-4 py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+          <i data-lucide="image-down" class="w-4 h-4 text-amber-300"></i>
+          <span>Download JPG</span>
+        </button>
+        <button type="button" onclick="downloadOfficialPdf()" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+          <i data-lucide="file-text" class="w-4 h-4 text-amber-300"></i>
+          <span>Download Official PDF</span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <script>
-    lucide.createIcons();
+  <!-- SECURITY / RA 10173 MODAL -->
+  <div id="securityModal" onclick="if(event.target===this) closeSecurityModal()" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">R.A. 10173 Data Privacy &amp; Group Chat Policy</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">North Forbes Realty • Deca Homes Urdaneta</p>
+        </div>
+        <button type="button" onclick="closeSecurityModal()" class="p-2 rounded-xl text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-700 dark:text-slate-300">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <strong class="block text-slate-900 dark:text-white mb-1">1. Keep Personal Buyer Info Out of Group Chats</strong>
+          Do not drop raw paper White Form photos or typed buyer MIDs, birthdates, phone numbers, or addresses inside open Messenger Group Chats. Use this portal so records go directly into your isolated Team Google Drive folder and Team Sheet tab.
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <strong class="block text-slate-900 dark:text-white mb-1">2. Mandatory Team / AM / SC Attribution</strong>
+          Every submission locks Team Name, Agency Manager, and Sales Consultant (never blank by default) so credit is preserved in both Drive and Google Sheets.
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <strong class="block text-slate-900 dark:text-white mb-1">3. Zero Online Payment Solicitation</strong>
+          This intake assistant is 100% free. Reservation fees (₱5,000) are paid only through official Deca Gold / 8990 Holdings channels after 4PH pre-qualification.
+        </div>
+      </div>
+    </div>
+  </div>
 
-    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyGg1tRCxDBlhK23_rctuyFiUYroIVglUvF3LcCIVMf-OSO_j0ckKHUK3s5sLfhjGqP/exec';
+  <!-- APPS SCRIPT WEBHOOK SETTINGS MODAL -->
+  <div id="cloudSettingsModal" onclick="if(event.target===this) closeCloudSettingsModal()" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">North Forbes Apps Script Webhook</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Routes submissions to <code class="font-mono">North Forbes - White Forms</code> Drive &amp; Team Sheet</p>
+        </div>
+        <button type="button" onclick="closeCloudSettingsModal()" class="p-2 rounded-xl text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2">
+        <label for="gdriveScriptUrlInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Deployed Web App URL (<code class="font-mono">/exec</code>)</label>
+        <input type="text" id="gdriveScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono">
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          Deploy <code class="text-amber-500 font-mono">apps-script/Code.gs</code> as a Web App (Execute as: Me, Who has access: Anyone).
+        </p>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="testCloudConnection()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i><span>Test Ping</span>
+        </button>
+        <button type="button" onclick="saveCloudSettings()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">Save URL</button>
+      </div>
+    </div>
+  </div>
 
-    const noMid = document.getElementById('noMid');
-    const midInput = document.getElementById('pagibigMid');
-    const fileInput = document.getElementById('fileInput');
-    const fileLabel = document.getElementById('fileLabel');
-    const statusBox = document.getElementById('statusBox');
-    const submitBtn = document.getElementById('submitBtn');
+  <!-- ABSORB CHAT MODAL -->
+  <div id="absorbChatModal" onclick="if(event.target===this) closeAbsorbChatModal()" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Absorb Buyer Messenger Reply</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Paste structured buyer details from Messenger to auto-fill Steps 1–3.</p>
+        </div>
+        <button type="button" onclick="closeAbsorbChatModal()" class="p-2 rounded-xl text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <textarea id="absorbChatInput" rows="10" placeholder="Last Name: DELA CRUZ&#10;First Name: JUAN&#10;Middle Name: SANTOS&#10;Date of Birth: 08/14/1995&#10;Gender: Male&#10;Pag-IBIG MID: 1212-3456-7890&#10;Contact Number: 09171234567&#10;Email: juan@gmail.com&#10;Monthly Income: 24500&#10;Employer: SAN MIGUEL CORP" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"></textarea>
+      <div class="flex justify-between gap-2">
+        <button type="button" onclick="document.getElementById('absorbChatInput').value=''" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Clear</button>
+        <button type="button" onclick="runAbsorbChatParser()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 text-white text-xs font-extrabold">Absorb &amp; Auto-Fill</button>
+      </div>
+    </div>
+  </div>
 
-    noMid.addEventListener('change', () => {
-      midInput.disabled = noMid.checked;
-      midInput.value = noMid.checked ? 'No MID yet' : '';
-    });
+  <!-- TOAST -->
+  <div id="toastNotification" class="fixed bottom-4 right-4 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-xs font-bold shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-200">
+    <span id="toastMessage"></span>
+  </div>
 
-    fileInput.addEventListener('change', () => {
-      if (fileInput.files.length > 0) {
-        fileLabel.textContent = fileInput.files[0].name;
-        fileLabel.classList.add('text-emerald-400');
-      }
-    });
-
-    document.getElementById('dropForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
-        showStatus('Please paste your deployed Apps Script Web App URL in index.html first.', false);
-        return;
-      }
-      const file = fileInput.files[0];
-      if (!file) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Uploading & Encoding...';
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64 = reader.result.split(',')[1];
-        const payload = {
-          team: document.getElementById('team').value,
-          buyerName: document.getElementById('buyerName').value,
-          scName: document.getElementById('scName').value,
-          amName: document.getElementById('amName').value,
-          pagibigMid: midInput.value || 'No MID yet',
-          fileName: file.name,
-          mimeType: file.type || 'image/jpeg',
-          fileBase64: base64
-        };
-
-        try {
-          const res = await fetch(WEB_APP_URL, {
-            method: 'POST',
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data.ok) {
-            showStatus(`âœ… Saved to Drive (${data.savedName}) & encoded in North Forbes Realty sheet!`, true);
-            document.getElementById('dropForm').reset();
-            fileLabel.textContent = 'Tap to select or drop White Form (.jpg, .png, .pdf)';
-            fileLabel.classList.remove('text-emerald-400');
-          } else {
-            showStatus('âŒ Error: ' + (data.error || 'Upload failed'), false);
-          }
-        } catch (err) {
-          showStatus('âŒ Network error: ' + err.message, false);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Submit White Form';
-          lucide.createIcons();
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function showStatus(msg, ok) {
-      statusBox.textContent = msg;
-      statusBox.className = `mt-4 p-3.5 rounded-xl text-xs font-medium ${ok ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300' : 'bg-red-500/10 border border-red-500/30 text-red-300'}`;
-      statusBox.classList.remove('hidden');
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

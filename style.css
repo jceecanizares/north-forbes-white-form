@@ -1,0 +1,184 @@
+:root {
+  color-scheme: light dark;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.sig-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.uppercase-input {
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+  border: 2px solid #94a3b8 !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="number"]::placeholder,
+input[type="tel"]::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark select,
+.dark textarea {
+  border: 2px solid #cbd5e1 !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field-needed-ring,
+input.field-needed-ring,
+select.field-needed-ring,
+textarea.field-needed-ring {
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  box-shadow: 0 0 0 3.5px rgba(239, 68, 68, 0.22), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  animation: softRedPulse 3s infinite ease-in-out;
+}
+
+.dark .field-needed-ring,
+.dark input.field-needed-ring,
+.dark select.field-needed-ring,
+.dark textarea.field-needed-ring {
+  border-color: rgba(244, 63, 94, 0.72) !important;
+  box-shadow: 0 0 0 3.5px rgba(244, 63, 94, 0.24), inset 0 0 0 1px rgba(244, 63, 94, 0.12) !important;
+  animation: softRedPulseDark 3s infinite ease-in-out;
+}
+
+.field-error-ring,
+input.field-error-ring,
+select.field-error-ring,
+textarea.field-error-ring {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35) !important;
+}
+
+@keyframes softRedPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 4.5px rgba(239, 68, 68, 0.32);
+    border-color: rgba(239, 68, 68, 0.85);
+  }
+}
+
+@keyframes softRedPulseDark {
+  0%, 100% {
+    box-shadow: 0 0 0 2.5px rgba(244, 63, 94, 0.18);
+    border-color: rgba(244, 63, 94, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4.5px rgba(244, 63, 94, 0.35);
+    border-color: rgba(244, 63, 94, 0.9);
+  }
+}
+
+.field-satisfied,
+input.field-satisfied,
+select.field-satisfied {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.18) !important;
+}
+
+.dark .field-satisfied,
+.dark input.field-satisfied,
+.dark select.field-satisfied {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 1.5px rgba(5, 150, 105, 0.22) !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #dc2626 !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25) !important;
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="tel"]:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #f43f5e !important;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.3) !important;
+}
+
+.sig-canvas-container {
+  border: 2.5px dashed #94a3b8 !important;
+  transition: all 0.25s ease;
+}
+
+.dark .sig-canvas-container {
+  border: 2.5px dashed #64748b !important;
+}
+
+.sig-needed-ring {
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  box-shadow: 0 0 0 3.5px rgba(239, 68, 68, 0.22) !important;
+  animation: softRedPulse 3s infinite ease-in-out;
+}
+
+.dark .sig-needed-ring {
+  border-color: rgba(244, 63, 94, 0.75) !important;
+  box-shadow: 0 0 0 3.5px rgba(244, 63, 94, 0.25) !important;
+  animation: softRedPulseDark 3s infinite ease-in-out;
+}

@@ -171,6 +171,80 @@ textarea:focus {
   border: 2.5px dashed #64748b !important;
 }
 
+/* ── JUI Glassy Obsidian + Amber Glow Theme Layer (Matches AM Portal) ──────── */
+html.dark body {
+  background-color: #0c0e14 !important;
+  color: #f3f5fa !important;
+  position: relative;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+}
+body::before { width: 440px; height: 440px; background: #ff7a2f; top: -130px; right: -80px; }
+body::after { width: 400px; height: 400px; background: #38bdf8; bottom: -130px; left: -90px; }
+html:not(.dark) body { background-color: #f1f4f9 !important; }
+html:not(.dark) body::before,
+html:not(.dark) body::after { opacity: 0.16; }
+
+header, main, footer { position: relative; z-index: 1; }
+html.dark header.sticky {
+  background: rgba(16, 19, 28, 0.78) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+html.dark .bg-white.dark\:bg-slate-900,
+html.dark .dark\:bg-slate-900,
+html.dark #form-card {
+  background: rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32) !important;
+}
+html.dark .dark\:bg-slate-800\/60,
+html.dark .dark\:bg-slate-800\/50 {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark select,
+.dark textarea {
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(0, 0, 0, 0.28) !important;
+  color: #f3f5fa !important;
+  border-radius: 12px !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(226, 232, 240, 0.45) !important;
+}
+.dark select option {
+  background-color: #141822;
+  color: #f3f5fa;
+}
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="tel"]:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #ff7a2f !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 47, 0.28) !important;
+}
+
 .sig-needed-ring {
   border-color: rgba(239, 68, 68, 0.7) !important;
   box-shadow: 0 0 0 3.5px rgba(239, 68, 68, 0.22) !important;

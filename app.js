@@ -154,7 +154,7 @@
     const teamSel = $("teamName").value.trim();
     const teamCustom = ($("teamNameCustom").value || "").trim().toUpperCase();
     const team = teamSel === "OTHER" ? teamCustom : teamSel;
-    const directConfirmed = teamSel === "NONE / DIRECT INQUIRY" && $("directInquiryConfirmed").checked;
+    const directConfirmed = false;
     const amName = ($("amName").value || "").trim().toUpperCase();
     const scName = ($("scName").value || "").trim().toUpperCase();
     const scContact = ($("scContact").value || "").trim();
@@ -185,14 +185,8 @@
   window.handleTeamChange = function () {
     const sel = $("teamName").value;
     $("customTeamWrap").classList.toggle("hidden", sel !== "OTHER");
-    $("directInquiryConfirmWrap").classList.toggle("hidden", sel !== "NONE / DIRECT INQUIRY");
-    if (sel !== "NONE / DIRECT INQUIRY") {
-      $("directInquiryConfirmed").checked = false;
-      $("amName").disabled = false;
-      $("scName").disabled = false;
-      if ($("amName").value === "NONE / DIRECT INQUIRY") $("amName").value = "";
-      if ($("scName").value === "NONE / DIRECT INQUIRY") $("scName").value = "";
-    }
+    $("amName").disabled = false;
+    $("scName").disabled = false;
     updateHeaderAttributionBadge();
     updateRequiredFieldHighlights();
   };
@@ -241,7 +235,6 @@
     $("amName").value = "";
     $("scName").value = "";
     $("scContact").value = "";
-    $("directInquiryConfirmed").checked = false;
     handleTeamChange();
     showToast("Cleared saved attribution.");
   };
@@ -258,10 +251,6 @@
       if (saved.amName) $("amName").value = saved.amName;
       if (saved.scName) $("scName").value = saved.scName;
       if (saved.scContact) $("scContact").value = saved.scContact;
-      if (saved.directConfirmed) {
-        $("directInquiryConfirmed").checked = true;
-        handleDirectInquiryConfirm();
-      }
       updateHeaderAttributionBadge();
     } catch (_) {}
   }
@@ -427,10 +416,6 @@
     if (!attr.team) {
       errors.push("Select a North Forbes Team Name (no blank defaults).");
       badEls.push(attr.teamSel === "OTHER" ? $("teamNameCustom") : $("teamName"));
-    }
-    if (attr.teamSel === "NONE / DIRECT INQUIRY" && !attr.directConfirmed) {
-      errors.push("Check the explicit Direct Inquiry confirmation box or choose a Team.");
-      badEls.push($("directInquiryConfirmed"));
     }
     if (!attr.amName) {
       errors.push("Agency Manager (AM) Name is required.");

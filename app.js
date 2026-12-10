@@ -1335,6 +1335,12 @@
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null);
+      if (data && (data.status === "locked" || data.isLocked)) {
+        if (statusText) statusText.textContent = `🔒 ${data.message || "Buyer is already Pre-Qualified and locked."}`;
+        if (badge) badge.textContent = "Locked (PQ)";
+        showToast("🔒 Locked: Buyer is already Pre-Qualified.");
+        return data;
+      }
       if (data && data.ok) {
         if (statusText) statusText.textContent = `✅ Synced to ${data.sheetTab || encodeJson.attribution.team} (${data.rowId || "Saved"})`;
         if (badge) badge.textContent = data.rowId || "Synced";
@@ -1389,6 +1395,10 @@
       if (window.lucide) lucide.createIcons();
 
       const syncRes = await pushToAppsScript(encodeJson);
+      if (syncRes && (syncRes.status === "locked" || syncRes.isLocked)) {
+        $("gcReceiptText").textContent = `🔒 SUBMISSION LOCKED (PQ PROTECTION)\n• ${syncRes.message || "Buyer is already Pre-Qualified and locked."}`;
+        return;
+      }
       lastRefId = (syncRes && (syncRes.rowId || syncRes.savedName)) || `NF-${Date.now().toString().slice(-6)}`;
       const okLabel = syncRes && syncRes.sheetTab ? `Saved in ${syncRes.sheetTab} & Drive` : "Submitted to North Forbes Drive & Team Sheet";
       $("gcReceiptText").textContent = buildSafeGcReceipt(encodeJson, lastRefId, okLabel);

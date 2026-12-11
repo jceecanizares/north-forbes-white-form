@@ -364,7 +364,7 @@
       } else if (cat === "EMPLOYED - GOVERNMENT") {
         guide.innerHTML = "<strong>Government Track:</strong> Prepare 1-month latest payslip, COEC / Service Record, and Pag-IBIG MDF.";
       } else {
-        guide.innerHTML = "<strong>Private Employee Track:</strong> Prepare 1-month latest payslip, COEC, and Pag-IBIG MDF (Pangasinan 8th Decile ≤ ₱34,685.83).";
+        guide.innerHTML = "<strong>Private Employee Track:</strong> Prepare 1-month latest payslip, COEC, and Pag-IBIG MDF (Other Region / Pangasinan 8th Decile ≤ ₱40,344.16; NCR ≤ ₱51,734.99).";
       }
     }
     evaluateIncomeCeiling();
@@ -388,10 +388,10 @@
       fb.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-semibold">Below ₱12,583.03 Batch 2 GMI floor (strict 35% floor: ₱13,789.31). May need eligible co-borrower.</span>`;
     } else if (val < 13789.31) {
       fb.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-semibold">Meets ₱12,583.03 flyer GMI, slightly below ₱13,789.31 strict 35% screening floor.</span>`;
-    } else if (val > 34685.83) {
-      fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">Exceeds Pangasinan 8th Decile (₱34,685.83). Do NOT encode to 4PH without NCR/ceiling check or waitlist routing.</span>`;
+    } else if (val > 40344.16) {
+      fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">Exceeds Other Region / Pangasinan 8th Decile (₱40,344.16; NCR: ₱51,734.99). Do NOT encode to 4PH without NCR/ceiling check or waitlist routing.</span>`;
     } else {
-      fb.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓ Within Batch 2 4PH Qualification Range (₱13,789.31 – ₱34,685.83/mo).</span>`;
+      fb.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓ Within Batch 2 4PH Qualification Range (₱13,789.31 – ₱40,344.16/mo).</span>`;
     }
   };
 

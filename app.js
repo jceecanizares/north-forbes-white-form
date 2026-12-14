@@ -10,6 +10,34 @@
 
   const $ = (id) => document.getElementById(id);
 
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+  function safeStorageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {}
+  }
+  function safeStorageRemove(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (_) {}
+  }
+  function safeScrollIntoView(el, block = "start") {
+    if (!el) return;
+    try {
+      el.scrollIntoView({ behavior: "smooth", block });
+    } catch (_) {
+      try {
+        el.scrollIntoView();
+      } catch (_) {}
+    }
+  }
+
   let currentStep = 1;
   let penColor = "#0a2254";
   let generatedPdfBytes = null;
@@ -60,7 +88,7 @@
     const html = document.documentElement;
     const nextDark = !html.classList.contains("dark");
     html.classList.toggle("dark", nextDark);
-    localStorage.setItem(STORAGE_THEME_KEY, nextDark ? "dark" : "light");
+    safeStorageSet(STORAGE_THEME_KEY, nextDark ? "dark" : "light");
     updateThemeToggleUI();
   };
 
@@ -84,7 +112,7 @@
         errors.map((e) => `<li>${escapeHtml(e)}</li>`).join("") +
         "</ul>";
       box.classList.remove("hidden");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      safeScrollIntoView(box, "nearest");
     }
     if (badEls[0] && typeof badEls[0].focus === "function") {
       try {
@@ -214,7 +242,7 @@
       showToast("Fill Team, AM, and SC first before saving.");
       return;
     }
-    localStorage.setItem(
+    safeStorageSet(
       STORAGE_ATTR_KEY,
       JSON.stringify({
         teamSel: a.teamSel,
@@ -229,7 +257,7 @@
   };
 
   window.clearSavedAttributionDefaults = function () {
-    localStorage.removeItem(STORAGE_ATTR_KEY);
+    safeStorageRemove(STORAGE_ATTR_KEY);
     $("teamName").value = "";
     $("teamNameCustom").value = "";
     $("amName").value = "";
@@ -241,7 +269,7 @@
 
   function restoreSavedAttributionDefaults() {
     try {
-      const raw = localStorage.getItem(STORAGE_ATTR_KEY);
+      const raw = safeStorageGet(STORAGE_ATTR_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (!saved || !saved.teamSel) return;
@@ -339,7 +367,7 @@
       }
     });
     const card = $("form-card");
-    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    safeScrollIntoView(card, "start");
     updateRequiredFieldHighlights();
   };
 
@@ -1230,7 +1258,7 @@
      APPS SCRIPT WEBHOOK SYNC
      ======================================================== */
   function getActiveScriptUrl() {
-    return localStorage.getItem(STORAGE_SCRIPT_KEY) || DEFAULT_NF_SCRIPT_URL;
+    return safeStorageGet(STORAGE_SCRIPT_KEY) || DEFAULT_NF_SCRIPT_URL;
   }
 
   window.openCloudSettingsModal = function () {
@@ -1246,8 +1274,8 @@
       showToast("URL must start with https://script.google.com/macros/s/.../exec");
       return;
     }
-    if (val) localStorage.setItem(STORAGE_SCRIPT_KEY, val);
-    else localStorage.removeItem(STORAGE_SCRIPT_KEY);
+    if (val) safeStorageSet(STORAGE_SCRIPT_KEY, val);
+    else safeStorageRemove(STORAGE_SCRIPT_KEY);
     showToast("Apps Script Webhook URL saved!");
     closeCloudSettingsModal();
   };
@@ -1574,6 +1602,17 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    const ua = navigator.userAgent || "";
+    if (/FBAN|FBAV|Messenger/i.test(ua)) {
+      const mb = $("messengerBrowserBanner");
+      if (mb) mb.classList.remove("hidden");
+      const chromeBtn = $("openInChromeBtn");
+      if (chromeBtn && /Android/i.test(ua) && /^https?:/i.test(window.location.protocol)) {
+        const target = window.location.host + window.location.pathname + window.location.search;
+        chromeBtn.href = `intent://${target}#Intent;scheme=${window.location.protocol.replace(":", "")};package=com.android.chrome;end`;
+        chromeBtn.classList.remove("hidden");
+      }
+    }
     initDateDropdowns();
     initSignaturePads();
     initUppercaseInputs();
@@ -1584,7 +1623,10 @@
     updateHeaderAttributionBadge();
     ["teamName", "teamNameCustom", "amName", "scName"].forEach((id) => {
       const el = $(id);
-      if (el) el.addEventListener("input", updateHeaderAttributionBadge);
+      if (el) {
+        el.addEventListener("input", updateHeaderAttributionBadge);
+        el.addEventListener("change", updateHeaderAttributionBadge);
+      }
     });
     document.addEventListener("input", updateRequiredFieldHighlights);
     document.addEventListener("change", updateRequiredFieldHighlights);

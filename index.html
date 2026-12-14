@@ -104,6 +104,15 @@
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full flex flex-col">
 
+    <!-- MESSENGER IN-APP BROWSER TIP BANNER -->
+    <div id="messengerBrowserBanner" class="hidden mb-4 p-3 rounded-2xl bg-amber-950/70 border border-amber-500/50 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+      <span class="flex-1 min-w-[200px]"><strong>Using Messenger?</strong> If buttons or PDF download stall, open this in your phone browser (<span id="messengerBrowserHint">tap <strong>•••</strong> → <strong>Open in Chrome</strong></span>).</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="openInChromeBtn" href="#" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Open in Chrome</a>
+        <button type="button" onclick="this.parentElement.parentElement.classList.add('hidden')" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 font-bold">✕</button>
+      </div>
+    </div>
+
     <!-- R.A. 10173 ZERO-GC-LEAK COMPLIANCE BANNER -->
     <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/40 shadow-md">
       <div class="flex items-start gap-3">
@@ -1075,6 +1084,6 @@
     <span id="toastMessage"></span>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261214b"></script>
 </body>
 </html>

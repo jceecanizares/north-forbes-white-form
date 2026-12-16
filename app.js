@@ -179,13 +179,13 @@
      ATTRIBUTION CONTROLS (NO BLANK DEFAULTS)
      ======================================================== */
   function getAttribution() {
-    const teamSel = $("teamName").value.trim();
-    const teamCustom = ($("teamNameCustom").value || "").trim().toUpperCase();
+    const teamSel = ($("teamName") ? $("teamName").value : "").trim();
+    const teamCustom = ($("teamNameCustom") ? $("teamNameCustom").value : "").trim().toUpperCase();
     const team = teamSel === "OTHER" ? teamCustom : teamSel;
     const directConfirmed = false;
-    const amName = ($("amName").value || "").trim().toUpperCase();
-    const scName = ($("scName").value || "").trim().toUpperCase();
-    const scContact = ($("scContact").value || "").trim();
+    const amName = ($("amName") ? $("amName").value : "").trim().toUpperCase();
+    const scName = ($("scName") ? $("scName").value : "").trim().toUpperCase();
+    const scContact = ($("scContact") ? $("scContact").value : "").trim();
     return { teamSel, team, directConfirmed, amName, scName, scContact };
   }
 

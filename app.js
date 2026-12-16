@@ -453,8 +453,8 @@
       errors.push("Sales Consultant (SC) Name is required.");
       badEls.push($("scName"));
     }
-    if (attr.scContact && !extractPhMobile10(attr.scContact)) {
-      errors.push("SC Mobile must be a valid PH mobile (09XXXXXXXXX or +639XXXXXXXXX).");
+    if (attr.scContact && attr.scContact.replace(/\D/g, "").length < 7) {
+      errors.push("SC Mobile must be a valid phone number (at least 7 digits).");
       badEls.push($("scContact"));
     }
 
@@ -474,16 +474,19 @@
       errors.push("Buyer Gender is required.");
       badEls.push($("gender"));
     }
-    if (!isValidMid($("pagibigMid").value)) {
-      errors.push("Pag-IBIG MID must be exactly 12 digits (e.g. 1212-3456-7890).");
+    const midDigits = ($("pagibigMid").value || "").replace(/\D/g, "");
+    if (midDigits.length > 0 && midDigits.length !== 12) {
+      errors.push("Pag-IBIG MID must be 12 digits (or leave blank if pending).");
       badEls.push($("pagibigMid"));
     }
-    if (!extractPhMobile10($("contact").value)) {
-      errors.push("Buyer Mobile must be a valid PH mobile (09XXXXXXXXX or +639XXXXXXXXX).");
+    const buyerDigits = ($("contact").value || "").replace(/\D/g, "");
+    if (buyerDigits.length < 7) {
+      errors.push("Buyer Mobile / Contact Number is required (PH or abroad number).");
       badEls.push($("contact"));
     }
-    if (!isValidEmail($("email").value)) {
-      errors.push("Valid Buyer Email Address is required (e.g. buyer@gmail.com).");
+    const emailVal = ($("email").value || "").trim();
+    if (emailVal && !isValidEmail(emailVal)) {
+      errors.push("Buyer Email Address must be valid if provided (e.g. buyer@gmail.com).");
       badEls.push($("email"));
     }
     if (isAmbiguous($("provinceSubstr").value)) {
